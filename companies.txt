@@ -35,7 +35,6 @@ greenhouse:robinhood     # Robinhood (finance)
 greenhouse:coinbase      # Coinbase (crypto)
 greenhouse:affirm        # Affirm (finance)
 greenhouse:brex          # Brex (finance)
-lever:plaid              # Plaid (finance)
 
 # Hardware, aerospace and autonomy
 greenhouse:spacex        # SpaceX (aerospace)
@@ -46,5 +45,4 @@ lever:palantir           # Palantir (data and defense)
 # Media, consumer and health
 lever:spotify            # Spotify (music)
 greenhouse:squarespace   # Squarespace (websites)
-greenhouse:warbyparker   # Warby Parker (retail)
 greenhouse:oscar         # Oscar Health (health insurance)
