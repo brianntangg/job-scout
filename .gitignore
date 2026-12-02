@@ -1,0 +1,17 @@
+# Secrets and personal files: never commit these
+.env
+resume.*
+*[Rr]esume*
+*[Cc][Vv].pdf
+!sample_resume.pdf
+jobs.csv
+report.html
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store

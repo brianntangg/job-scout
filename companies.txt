@@ -1,0 +1,50 @@
+# Companies the scout can search.
+# Format:  board:company-id   # Name (field)
+# board is "greenhouse" or "lever". These boards publish open jobs publicly, with no login.
+# To add one, find the company's careers page:
+#   job-boards.greenhouse.io/COMPANY  or  boards.greenhouse.io/COMPANY  ->  greenhouse:COMPANY
+#   jobs.lever.co/COMPANY                                               ->  lever:COMPANY
+# Then check it works:  python prep.py --check greenhouse:COMPANY
+
+# Tech
+greenhouse:stripe        # Stripe (fintech)
+greenhouse:anthropic     # Anthropic (AI)
+greenhouse:airbnb        # Airbnb (travel)
+greenhouse:figma         # Figma (design tools)
+greenhouse:discord       # Discord (social)
+greenhouse:dropbox       # Dropbox (cloud)
+greenhouse:pinterest     # Pinterest (social media)
+greenhouse:reddit        # Reddit (social media)
+greenhouse:duolingo      # Duolingo (education)
+greenhouse:databricks    # Databricks (data and AI)
+greenhouse:cloudflare    # Cloudflare (internet infrastructure)
+greenhouse:gitlab        # GitLab (developer tools)
+greenhouse:roblox        # Roblox (gaming)
+greenhouse:asana         # Asana (productivity)
+greenhouse:scaleai       # Scale AI (AI)
+greenhouse:vercel        # Vercel (developer tools)
+greenhouse:datadog       # Datadog (cloud monitoring)
+greenhouse:mongodb       # MongoDB (databases)
+greenhouse:twilio        # Twilio (communications)
+greenhouse:samsara       # Samsara (IoT)
+greenhouse:instacart     # Instacart (grocery)
+greenhouse:lyft          # Lyft (transportation)
+
+# Finance
+greenhouse:robinhood     # Robinhood (finance)
+greenhouse:coinbase      # Coinbase (crypto)
+greenhouse:affirm        # Affirm (finance)
+greenhouse:brex          # Brex (finance)
+lever:plaid              # Plaid (finance)
+
+# Hardware, aerospace and autonomy
+greenhouse:spacex        # SpaceX (aerospace)
+greenhouse:waymo         # Waymo (self-driving cars)
+greenhouse:andurilindustries  # Anduril (defense tech)
+lever:palantir           # Palantir (data and defense)
+
+# Media, consumer and health
+lever:spotify            # Spotify (music)
+greenhouse:squarespace   # Squarespace (websites)
+greenhouse:warbyparker   # Warby Parker (retail)
+greenhouse:oscar         # Oscar Health (health insurance)

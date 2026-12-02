@@ -1,0 +1,43 @@
+{
+  "note": "Made-up sample jobs for testing. These companies and postings are not real.",
+  "companies": {
+    "sample:acme-robotics": {
+      "label": "Acme Robotics (sample)",
+      "jobs": [
+        {"id": "101", "title": "Software Engineering Intern, Summer 2027", "location": "Nashville, TN", "url": "https://example.com/sample/acme-robotics/101",
+         "description": "Paid summer internship on our warehouse robot fleet team. You'll write Python services that schedule robot tasks and build dashboards in React. Requirements: pursuing a BS in Computer Science or related field, experience with Python, familiarity with Git. Nice to have: SQL, any robotics or embedded coursework. $38/hour."},
+        {"id": "102", "title": "Senior Robotics Engineer", "location": "Pittsburgh, PA", "url": "https://example.com/sample/acme-robotics/102",
+         "description": "5+ years building motion planning systems in C++. ROS experience required."},
+        {"id": "103", "title": "Hardware Engineering Intern", "location": "Pittsburgh, PA", "url": "https://example.com/sample/acme-robotics/103",
+         "description": "Paid internship designing circuit boards. Requires electrical engineering coursework and experience with Altium or KiCad."}
+      ]
+    },
+    "sample:northwind-health": {
+      "label": "Northwind Health (sample)",
+      "jobs": [
+        {"id": "201", "title": "Data Analyst Intern", "location": "Remote (US)", "url": "https://example.com/sample/northwind-health/201",
+         "description": "Paid 12-week internship analyzing patient scheduling data to reduce wait times. Requirements: SQL, Python or R, strong communication. Students in any quantitative major welcome. $32/hour."},
+        {"id": "202", "title": "Software Engineer Intern, Patient App", "location": "Nashville, TN", "url": "https://example.com/sample/northwind-health/202",
+         "description": "Paid internship building features for our patient mobile app in React Native and TypeScript. Requirements: one or more web or mobile projects, JavaScript or TypeScript."}
+      ]
+    },
+    "sample:bluebird-labs": {
+      "label": "Bluebird Labs (sample)",
+      "jobs": [
+        {"id": "301", "title": "Product Management Intern", "location": "New York, NY", "url": "https://example.com/sample/bluebird-labs/301",
+         "description": "Paid internship working with designers and engineers on our note-taking app. You'll run user interviews and write product specs. Any major; technical background a plus."},
+        {"id": "302", "title": "Machine Learning Research Intern (PhD)", "location": "Remote (US)", "url": "https://example.com/sample/bluebird-labs/302",
+         "description": "For current PhD students only. Publish research on large language models."}
+      ]
+    },
+    "sample:cedar-capital": {
+      "label": "Cedar Capital (sample)",
+      "jobs": [
+        {"id": "401", "title": "Quantitative Developer Intern", "location": "Chicago, IL", "url": "https://example.com/sample/cedar-capital/401",
+         "description": "Paid internship building trading research tools in Python. Requirements: strong programming in Python or C++, coursework in probability or statistics."},
+        {"id": "402", "title": "Investment Banking Summer Analyst", "location": "New York, NY", "url": "https://example.com/sample/cedar-capital/402",
+         "description": "Paid summer analyst program for juniors. Financial modeling, valuation and client presentations. Any major."}
+      ]
+    }
+  }
+}
