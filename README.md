@@ -7,6 +7,16 @@ matches to `jobs.csv` with a fit score, a gap to work on and two tailored resume
 Built with the [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview).
 Made for the Claude Builder Club at Vanderbilt.
 
+## What you need
+
+- A laptop with **Python 3.10 or newer** ([python.org/downloads](https://www.python.org/downloads/)).
+  Check with `python3 --version` (Windows: `py --version`).
+- The **Claude desktop app** ([claude.com/download](https://claude.com/download)) with access
+  to Claude Code: a paid Claude plan, or a Claude Console account with API credits.
+- An **Anthropic API key** from the [Claude Console](https://console.anthropic.com). The scout
+  uses it to run. Each run is capped at $1.00.
+- Your resume as a **PDF**. No resume? A sample one is included.
+
 ## Quick start with Claude Code (no coding needed)
 
 1. Download this folder ( **Code › Download ZIP** ) and unzip it.
@@ -75,6 +85,16 @@ python prep.py
 This checks every company in `companies.txt`, lists any that fail (remove those),
 and saves `cached_jobs.json`. If a job board or the room's Wi-Fi fails during the
 workshop, the scout falls back to that saved copy automatically.
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `python3: command not found` | Install Python from python.org. On Windows, use `py` instead of `python3`. |
+| Authentication error | The API key in `.env` is wrong, or the account has no credits. |
+| No matches, or very few | Many internships aren't posted in winter. In `instructions.md`, also allow co-op or new-grad roles, or a wider location. You can also add companies to `companies.txt`. |
+| A company fails to load | The scout uses the saved copy in `cached_jobs.json` instead. Run with `--offline` to use only the saved copy. |
+| My resume is a Word file | Export it as PDF and save it in this folder as `resume.pdf`. |
 
 ## Privacy
 

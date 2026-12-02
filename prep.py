@@ -19,6 +19,8 @@ from tools import CACHE_FILE, fetch_live, load_companies, matches_keywords
 
 HERE = Path(__file__).parent
 KEYWORDS = ["intern", "co-op", "new grad", "early career", "university"]
+# The backup copy keeps only early-career roles, so the file stays small enough to download quickly.
+CACHE_KEYWORDS = KEYWORDS + ["graduate", "entry level", "apprentice", "fellow"]
 
 
 def check(companies: dict[str, dict], save: bool) -> None:
@@ -34,7 +36,8 @@ def check(companies: dict[str, dict], save: bool) -> None:
         early = [job for job in jobs if matches_keywords(job["title"], KEYWORDS)]
         print(f"{key:<34}{len(jobs):>12}{len(early):>14}")
         if save:
-            saved[key] = {"label": info["label"], "jobs": jobs}
+            kept = [job for job in jobs if matches_keywords(job["title"], CACHE_KEYWORDS)]
+            saved[key] = {"label": info["label"], "jobs": kept}
 
     if dead:
         print("\nThese didn't load. Fix or remove them in companies.txt:")
@@ -43,6 +46,7 @@ def check(companies: dict[str, dict], save: bool) -> None:
     if save:
         CACHE_FILE.write_text(json.dumps({
             "saved_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "note": "Backup copy of early-career listings, saved by prep.py. Used if a job board or the Wi-Fi fails.",
             "companies": saved,
         }), encoding="utf-8")
         print(f"\nSaved {len(saved)} companies to {CACHE_FILE.name}.")

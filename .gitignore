@@ -3,6 +3,7 @@
 resume.*
 *[Rr]esume*
 *[Cc][Vv].pdf
+# Keep the sample resume (must come after the resume rules above)
 !sample_resume.pdf
 jobs.csv
 report.html

@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 --version)",
+      "Bash(py --version)",
+      "Bash(.venv/bin/python scout.py:*)",
+      "Bash(.venv/bin/python prep.py:*)",
+      "Bash(.venv\\Scripts\\python scout.py:*)",
+      "Bash(.venv\\Scripts\\python prep.py:*)",
+      "Read(./jobs.csv)",
+      "Read(./instructions.md)",
+      "Edit(./instructions.md)"
+    ],
+    "deny": [
+      "Read(./.env)"
+    ]
+  }
+}
