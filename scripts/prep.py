@@ -1,23 +1,24 @@
-"""Organizer tool: check the company list and save a backup copy of listings.
+r"""Organizer tool: check the company list and save a backup copy of listings.
 
-Run before the workshop, on good Wi-Fi:
-    python prep.py                          # check every company, save cached_jobs.json
-    python prep.py --check greenhouse:figma # check one company
+Run from the top folder, before the workshop, on good Wi-Fi:
+    .venv/bin/python scripts/prep.py                          # check every company, save data/cached_jobs.json
+    .venv/bin/python scripts/prep.py --check greenhouse:figma # check one company
+(Windows: .venv\Scripts\python instead of .venv/bin/python)
 
 The saved copy lets the scout keep working if a job board or the Wi-Fi fails
-(python scout.py --offline, or automatically per company).
+(--offline, or automatically per company).
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from tools import CACHE_FILE, fetch_live, load_companies, matches_keywords
-
-HERE = Path(__file__).parent
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "finished"))
+from tools import CACHE_FILE, COMPANIES_FILE, fetch_live, load_companies, matches_keywords  # noqa: E402
 KEYWORDS = ["intern", "co-op", "new grad", "early career", "university"]
 # The backup copy keeps only early-career roles, so the file stays small enough to download quickly.
 CACHE_KEYWORDS = KEYWORDS + ["graduate", "entry level", "apprentice", "fellow"]
@@ -40,7 +41,7 @@ def check(companies: dict[str, dict], save: bool) -> None:
             saved[key] = {"label": info["label"], "jobs": kept}
 
     if dead:
-        print("\nThese didn't load. Fix or remove them in companies.txt:")
+        print("\nThese didn't load. Fix or remove them in data/companies.txt:")
         for key in dead:
             print(f"  {key}")
     if save:
@@ -49,7 +50,7 @@ def check(companies: dict[str, dict], save: bool) -> None:
             "note": "Backup copy of early-career listings, saved by prep.py. Used if a job board or the Wi-Fi fails.",
             "companies": saved,
         }), encoding="utf-8")
-        print(f"\nSaved {len(saved)} companies to {CACHE_FILE.name}.")
+        print(f"\nSaved {len(saved)} companies to data/{CACHE_FILE.name}.")
 
 
 def main() -> None:
@@ -60,7 +61,7 @@ def main() -> None:
         board, _, token = args.check.partition(":")
         check({args.check: {"key": args.check, "board": board, "token": token, "label": token}}, save=False)
     else:
-        check(load_companies(HERE / "companies.txt"), save=True)
+        check(load_companies(COMPANIES_FILE), save=True)
 
 
 if __name__ == "__main__":

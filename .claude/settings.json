@@ -3,13 +3,18 @@
     "allow": [
       "Bash(python3 --version)",
       "Bash(py --version)",
-      "Bash(.venv/bin/python scout.py:*)",
-      "Bash(.venv/bin/python prep.py:*)",
-      "Bash(.venv\\Scripts\\python scout.py:*)",
-      "Bash(.venv\\Scripts\\python prep.py:*)",
-      "Read(./jobs.csv)",
-      "Read(./instructions.md)",
-      "Edit(./instructions.md)"
+      "Bash(.venv/bin/python finished/scout.py:*)",
+      "Bash(.venv/bin/python build/scout.py:*)",
+      "Bash(.venv/bin/python scripts/check.py:*)",
+      "Bash(.venv/bin/python scripts/prep.py:*)",
+      "Bash(.venv\\Scripts\\python finished\\scout.py:*)",
+      "Bash(.venv\\Scripts\\python build\\scout.py:*)",
+      "Bash(.venv\\Scripts\\python scripts\\check.py:*)",
+      "Bash(.venv\\Scripts\\python scripts\\prep.py:*)",
+      "Read(./finished/jobs.csv)",
+      "Read(./build/jobs.csv)",
+      "Read(./finished/instructions.md)",
+      "Edit(./finished/instructions.md)"
     ],
     "deny": [
       "Read(./.env)"

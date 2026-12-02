@@ -1,13 +1,17 @@
-"""Job board helpers for the Internship Scout.
+"""Ready-made helpers for the Internship Scout. You don't need to change this file.
 
-Reads public job listings from Greenhouse and Lever. Both publish open
-listings as JSON with no login or API key, so there is no scraping.
+- Reads public job listings from Greenhouse and Lever. Both publish open
+  listings as JSON with no login or API key, so there is no scraping.
+- Finds the shared files: your .env and resume (top folder) and data/.
+
+The same file is in finished/ and build/, so both agents use the same helpers.
 """
 
 from __future__ import annotations
 
 import html
 import json
+import os
 import re
 import urllib.request
 from pathlib import Path
@@ -16,10 +20,47 @@ GREENHOUSE_LIST = "https://boards-api.greenhouse.io/v1/boards/{token}/jobs"
 GREENHOUSE_JOB = "https://boards-api.greenhouse.io/v1/boards/{token}/jobs/{job_id}"
 LEVER_LIST = "https://api.lever.co/v0/postings/{token}?mode=json"
 
-HERE = Path(__file__).parent
-CACHE_FILE = HERE / "cached_jobs.json"
-SAMPLE_FILE = HERE / "sample_jobs.json"
+ROOT = Path(__file__).resolve().parent.parent   # the top folder of the project
+DATA = ROOT / "data"
+CACHE_FILE = DATA / "cached_jobs.json"          # saved copy of real listings
+SAMPLE_FILE = DATA / "sample_jobs.json"         # made-up jobs for testing
+COMPANIES_FILE = DATA / "companies.txt"
+SAMPLE_RESUME = DATA / "sample_resume.pdf"
 DESCRIPTION_LIMIT = 3000
+
+
+def load_env() -> None:
+    """Read KEY=value lines from the .env file in the top folder."""
+    env_file = ROOT / ".env"
+    if not env_file.exists():
+        return
+    for line in env_file.read_text(encoding="utf-8").splitlines():
+        key, sep, value = line.partition("=")
+        if sep and key.strip() and not key.strip().startswith("#"):
+            os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
+def find_resume(requested: str | None = None) -> Path:
+    """Your resume: the path you asked for, else resume.pdf in the top folder, else the sample."""
+    if requested:
+        return Path(requested).expanduser().resolve()
+    for name in ("resume.pdf", "resume.txt", "resume.md"):
+        if (ROOT / name).exists():
+            return ROOT / name
+    return SAMPLE_RESUME
+
+
+def sample_board() -> "JobBoard":
+    """Made-up sample jobs. Works offline, for testing."""
+    saved = load_offline(SAMPLE_FILE)
+    companies = {key: {"key": key, "board": "sample", "token": key, "label": info["label"]} for key, info in saved.items()}
+    return JobBoard(companies, offline_source=SAMPLE_FILE)
+
+
+def real_board(offline: bool = False) -> "JobBoard":
+    """Real companies from data/companies.txt. Live, with the saved copy as a backup.
+    offline=True uses only the saved copy."""
+    return JobBoard(load_companies(COMPANIES_FILE), offline_source=CACHE_FILE if offline else None)
 
 
 def load_companies(path: Path) -> dict[str, dict]:
@@ -106,11 +147,12 @@ class JobBoard:
     def __init__(self, companies: dict[str, dict], offline_source: Path | None = None):
         self.companies = companies
         self.offline = offline_source is not None
+        self.is_sample = offline_source == SAMPLE_FILE
         self.saved = load_offline(offline_source or CACHE_FILE)
         self.jobs: dict[str, list[dict]] = {}
 
     def get_jobs(self, key: str) -> tuple[list[dict], str]:
-        """Return (jobs, source) where source is 'live' or 'saved copy'."""
+        """Return (jobs, source) where source is 'live', 'saved copy' or 'sample'."""
         if key in self.jobs:
             return self.jobs[key], "already loaded"
         if not self.offline:
@@ -123,7 +165,7 @@ class JobBoard:
         if key in self.saved:
             jobs = self.saved[key]["jobs"]
             self.jobs[key] = jobs
-            return jobs, "saved copy"
+            return jobs, "sample" if self.is_sample else "saved copy"
         raise LookupError(f"Couldn't reach the job board for {key}, and there is no saved copy.")
 
     def get_description(self, key: str, job: dict) -> str:

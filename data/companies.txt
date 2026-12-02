@@ -4,7 +4,10 @@
 # To add one, find the company's careers page:
 #   job-boards.greenhouse.io/COMPANY  or  boards.greenhouse.io/COMPANY  ->  greenhouse:COMPANY
 #   jobs.lever.co/COMPANY                                               ->  lever:COMPANY
-# Then check it works:  python prep.py --check greenhouse:COMPANY
+# Then check it works (from the top folder):
+#   .venv/bin/python scripts/prep.py --check greenhouse:COMPANY
+#   Windows: .venv\Scripts\python scripts\prep.py --check greenhouse:COMPANY
+# This list is shared by finished/ and build/.
 
 # Tech
 greenhouse:stripe        # Stripe (fintech)

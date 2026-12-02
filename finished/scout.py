@@ -1,4 +1,4 @@
-"""Internship Scout: an AI agent that finds open roles that fit your resume.
+r"""Internship Scout (finished version): an AI agent that finds open roles that fit your resume.
 
 The 4 parts of this agent:
   Brain        Claude, running in a loop through the Claude Agent SDK
@@ -6,9 +6,11 @@ The 4 parts of this agent:
   Tools        list_companies, search_jobs, get_job_details, skip_job, save_match
   Context      your resume
 
-Run:  python scout.py            (uses resume.pdf, or the sample resume)
-      python scout.py --test     (quick check with made-up sample jobs)
-      python scout.py --offline  (use saved listings instead of the live job boards)
+Run from the top folder of the project:
+      .venv/bin/python finished/scout.py            (uses resume.pdf, or the sample resume)
+      .venv/bin/python finished/scout.py --test     (quick check with made-up sample jobs)
+      .venv/bin/python finished/scout.py --offline  (use saved listings instead of the live job boards)
+On Windows, use .venv\Scripts\python instead of .venv/bin/python.
 """
 
 from __future__ import annotations
@@ -30,7 +32,7 @@ from claude_agent_sdk import (
     tool,
 )
 
-from tools import CACHE_FILE, SAMPLE_FILE, JobBoard, load_companies, load_offline, matches_keywords
+from tools import ROOT, SAMPLE_RESUME, JobBoard, find_resume, load_env, matches_keywords, real_board, sample_board
 
 HERE = Path(__file__).parent
 OUTPUT = HERE / "jobs.csv"
@@ -58,17 +60,6 @@ Rules you must always follow:
 - Never apply to jobs or contact anyone. You only suggest.
 - Keep your own messages short. The student watches your progress in the terminal.
 """
-
-
-def load_env() -> None:
-    """Read KEY=value lines from .env into the environment."""
-    env_file = HERE / ".env"
-    if not env_file.exists():
-        return
-    for line in env_file.read_text(encoding="utf-8").splitlines():
-        key, sep, value = line.partition("=")
-        if sep and key.strip() and not key.strip().startswith("#"):
-            os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
 
 
 def log(label: str, message: str) -> None:
@@ -117,7 +108,7 @@ def build_tools(board: JobBoard, max_matches: int):
         found = [job for job in jobs if matches_keywords(job["title"], args.get("keywords") or ["intern"])]
         for job in found:
             state["seen"][(key, job["id"])] = job
-        note = "" if source in ("live", "already loaded") else f" ({source})"
+        note = " (saved copy)" if source == "saved copy" else ""
         log("CHECK", f"{board.companies[key]['label']}: {len(jobs)} open roles, {len(found)} match your keywords{note}")
         if not found:
             return text(f"No titles at {key} matched {args.get('keywords')}.")
@@ -204,40 +195,27 @@ def write_csv(matches: list[dict]) -> None:
         writer.writerows(ordered)
 
 
-def find_resume(requested: str | None, test: bool) -> Path:
-    if test:
-        return HERE / "sample_resume.pdf"
-    if requested:
-        return Path(requested).resolve()
-    for name in ("resume.pdf", "resume.txt", "resume.md"):
-        if (HERE / name).exists():
-            return HERE / name
-    log("NOTE", "No resume.pdf found, so using sample_resume.pdf. Add yours as resume.pdf.")
-    return HERE / "sample_resume.pdf"
-
-
 async def run(args) -> int:
     load_env()
     if not os.environ.get("ANTHROPIC_API_KEY"):
-        print("No API key found. Add a line like ANTHROPIC_API_KEY=sk-ant-... to a file named .env in this folder.")
+        print(f"No API key found. Add a line like ANTHROPIC_API_KEY=sk-ant-... to a file named .env in {ROOT}.")
         return 1
 
     if args.test:
-        saved = load_offline(SAMPLE_FILE)
-        companies = {key: {"key": key, "board": "sample", "token": key, "label": info["label"]} for key, info in saved.items()}
-        board = JobBoard(companies, offline_source=SAMPLE_FILE)
+        board = sample_board()
         instructions = "Find 2 software engineering or data internships. This is a quick test with made-up sample jobs."
         max_matches = 2
         log("TEST", "Quick test with made-up sample jobs (not real postings).")
     else:
-        companies = load_companies(HERE / "companies.txt")
-        board = JobBoard(companies, offline_source=CACHE_FILE if args.offline else None)
+        board = real_board(offline=args.offline)
         instructions = (HERE / "instructions.md").read_text(encoding="utf-8")
         max_matches = MAX_MATCHES
         if args.offline:
-            log("NOTE", "Offline mode: using saved listings from cached_jobs.json.")
+            log("NOTE", "Offline mode: using saved listings from data/cached_jobs.json.")
 
-    resume = find_resume(args.resume, args.test)
+    resume = SAMPLE_RESUME if args.test else find_resume(args.resume)
+    if resume == SAMPLE_RESUME and not args.test:
+        log("NOTE", "No resume.pdf found, so using data/sample_resume.pdf. Add yours as resume.pdf in the top folder.")
     if not resume.exists():
         print(f"Can't find your resume at {resume}.")
         return 1

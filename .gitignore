@@ -5,8 +5,10 @@ resume.*
 *[Cc][Vv].pdf
 # Keep the sample resume (must come after the resume rules above)
 !sample_resume.pdf
-jobs.csv
+# Your matches, report and weekly-run log (in finished/ or build/)
+*jobs.csv
 report.html
+*.log
 
 # Python
 .venv/
